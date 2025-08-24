@@ -1,18 +1,19 @@
 // src/app/lib/flash.js
-"use server";
-
 import { cookies } from "next/headers";
 
-export async function setFlash(message) {
-  cookies().set("flash_message", message, { path: "/" });
-}
+/**
+ * Read the short‑lived flash message set by a route handler.
+ * IMPORTANT: Do NOT modify cookies here (server components can't).
+ * We rely on the very small Max‑Age set by the route to expire it.
+ */
+export async function readFlash() {
+  const jar = await cookies(); // async in RSC
+  const raw = jar.get("flash_message")?.value;
+  if (!raw) return null;
 
-export async function getFlash() {
-  const store = cookies();
-  const msg = store.get("flash_message")?.value;
-  if (msg) {
-    // clear after reading once
-    store.set("flash_message", "", { path: "/", maxAge: -1 });
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
   }
-  return msg || null;
 }

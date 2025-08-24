@@ -1,6 +1,8 @@
 // src/app/layout.js
 import "./globals.css";
-import { getSessionServer } from "./lib/auth";
+import { getSessionServer } from "./lib/auth";      // unchanged
+import { readFlash } from "./lib/flash";            // <-- new import
+import Link from "next/link";
 
 export const metadata = {
   title: "Rentify",
@@ -8,7 +10,11 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
+  // Read session (for header links)
   const session = await getSessionServer();
+
+  // Read flash message set by /api/login or /api/logout
+  const flash = await readFlash();
 
   return (
     <html lang="en">
@@ -16,35 +22,19 @@ export default async function RootLayout({ children }) {
         {/* Header */}
         <header className="sticky top-0 z-10 border-b bg-white">
           <div className="container mx-auto max-w-6xl px-4 h-14 flex items-center justify-between">
-            {/* Logo */}
-            <a href="/" className="font-semibold text-lg">
-              Rentify
-            </a>
+            <a href="/" className="font-semibold text-lg">Rentify</a>
 
-            {/* Nav */}
             <nav className="flex items-center gap-5 text-sm">
-              {/* Recent & Top always visible */}
-              <a href="/properties" className="text-gray-700 hover:text-black">
-                Recent
-              </a>
-              <a
-                href="/properties?highlight=true"
-                className="text-gray-700 hover:text-black"
-              >
-                Top
-              </a>
+              <a href="/properties" className="text-gray-700 hover:text-black">Recent</a>
+              <a href="/properties?highlight=true" className="text-gray-700 hover:text-black">Top</a>
 
-              {/* Tenant-only: My Appointments */}
+              {/* Tenant-only link (before search) */}
               {session?.role === "tenant" && (
-                <a
-                  href="/appointments"
-                  className="text-gray-700 hover:text-black"
-                >
+                <Link href="/appointments" className="text-gray-700 hover:text-black">
                   My Appointments
-                </a>
+                </Link>
               )}
 
-              {/* Search box */}
               <div className="relative">
                 <input
                   placeholder="search"
@@ -55,15 +45,10 @@ export default async function RootLayout({ children }) {
 
               {/* Auth actions */}
               {!session ? (
-                <a href="/login" className="font-medium hover:underline">
-                  Login
-                </a>
+                <Link href="/login" className="font-medium hover:underline">Login</Link>
               ) : (
                 <form action="/api/logout" method="post">
-                  <button
-                    type="submit"
-                    className="font-medium text-red-600 hover:underline"
-                  >
+                  <button type="submit" className="font-medium text-red-600 hover:underline">
                     Logout
                   </button>
                 </form>
@@ -72,12 +57,17 @@ export default async function RootLayout({ children }) {
           </div>
         </header>
 
-        {/* Page content */}
-        <main className="container mx-auto max-w-6xl px-4 py-8">
-          {children}
-        </main>
+        {/* Flash message (if present) */}
+        {flash && (
+          <div className="container mx-auto max-w-6xl px-4">
+            <div className="mt-3 rounded-md bg-emerald-50 border border-emerald-200 px-4 py-2 text-emerald-800">
+              {flash}
+            </div>
+          </div>
+        )}
 
-        {/* Footer */}
+        <main className="container mx-auto max-w-6xl px-4 py-8">{children}</main>
+
         <footer className="border-t py-6 text-center text-xs text-gray-500">
           copyright ©Rentify
         </footer>
