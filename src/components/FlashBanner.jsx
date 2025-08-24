@@ -1,18 +1,27 @@
+// src/components/FlashBanner.jsx
 "use client";
 
 import { useEffect, useState } from "react";
 
 /**
- * Small floating flash banner that hides itself after `duration` ms.
- * type: "success" | "error"
+ * Auto-dismiss flash banner.
+ * Also clears the server cookie immediately so it won't appear on the next page.
  */
-export default function FlashBanner({
-  message,
-  type = "success",
-  duration = 3500,
-}) {
+export default function FlashBanner({ message, type = "success", duration = 3500 }) {
   const [show, setShow] = useState(Boolean(message));
 
+  // Clear the flash cookie on the server as soon as we display it (one-shot).
+  useEffect(() => {
+    let cleared = false;
+    if (message) {
+      // fire-and-forget; ignore errors
+      fetch("/api/flash/clear", { method: "POST" }).catch(() => {});
+      cleared = true;
+    }
+    return () => { if (!cleared) void 0; };
+  }, [message]);
+
+  // Auto-hide after `duration`
   useEffect(() => {
     if (!message) return;
     setShow(true);
