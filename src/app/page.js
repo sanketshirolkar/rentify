@@ -1,6 +1,5 @@
-// src/app/page.js
 import Link from "next/link";
-import { fetchRecent4, fetchAllTop } from "./lib/api";
+import { fetchRecent4, fetchAllTop } from "../app/lib/api";
 
 export const metadata = {
   title: "Rentify — Home",
@@ -31,12 +30,18 @@ export default async function HomePage() {
               )}
               <div className="p-4">
                 <h3 className="font-medium leading-tight line-clamp-1">{p.title}</h3>
-                <p className="mt-1 text-xs text-gray-500">{p.city} • {p.type}</p>
+                <p className="mt-1 text-xs text-gray-500">
+                  {p.city} • {p.type}
+                </p>
                 <p className="mt-2 text-sm font-semibold">₹{p.price}/mo</p>
                 <div className="mt-3 flex items-center justify-between">
-                  <span className={`rounded-md px-2 py-0.5 text-xs ${
-                    p.availability === "Available" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"
-                  }`}>
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-xs ${
+                      p.availability === "Available"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-gray-100 text-gray-600"
+                    }`}
+                  >
                     {p.availability}
                   </span>
                   <Link href={`/properties/${p.id}`} className="rounded-md border px-3 py-1 text-sm">
@@ -54,7 +59,10 @@ export default async function HomePage() {
       <section>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Top properties</h2>
-          <Link href="/properties?highlight=true" className="text-sm text-blue-600 hover:underline">
+          <Link
+            href="/properties?highlight=true"
+            className="text-sm text-blue-600 hover:underline"
+          >
             See all
           </Link>
         </div>
@@ -67,12 +75,18 @@ export default async function HomePage() {
               )}
               <div className="p-4">
                 <h3 className="font-medium leading-tight line-clamp-1">{p.title}</h3>
-                <p className="mt-1 text-xs text-gray-500">{p.city} • {p.type}</p>
+                <p className="mt-1 text-xs text-gray-500">
+                  {p.city} • {p.type}
+                </p>
                 <p className="mt-2 text-sm font-semibold">₹{p.price}/mo</p>
                 <div className="mt-3 flex items-center justify-between">
-                  <span className={`rounded-md px-2 py-0.5 text-xs ${
-                    p.availability === "Available" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"
-                  }`}>
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-xs ${
+                      p.availability === "Available"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-gray-100 text-gray-600"
+                    }`}
+                  >
                     {p.availability}
                   </span>
                   <Link href={`/properties/${p.id}`} className="rounded-md border px-3 py-1 text-sm">

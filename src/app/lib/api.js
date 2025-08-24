@@ -46,3 +46,14 @@ export async function createAppointment({
     body: JSON.stringify(payload),
   });
 }
+
+// Update an appointment's status: "pending" | "confirmed" | "cancelled"
+export async function updateAppointmentStatus(id, status) {
+  const res = await fetch(`${API_BASE}/appointments/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
