@@ -492,19 +492,20 @@
       "datePosted": "2025-08-24T23:22:36.640Z"
     },
     {
-      "id": "6d68",
-      "title": "Sanket's Villa - 3",
-      "city": "Jaipur",
-      "type": "Apartment",
-      "price": 459000,
-      "availability": "Available",
-      "images": [
-        "https://picsum.photos/800/600?random=1"
-      ],
+      "id": "15c8",
+      "title": "Sanket's Villa -4",
       "description": "Welcome",
-      "ownerId": "00df",
-      "datePosted": "2025-08-24T23:34:18.453Z",
-      "verified": false
+      "city": "Chennai",
+      "type": "Apartment",
+      "price": 333333,
+      "images": [
+        "https://picsum.photos/seed/rentify/800/600"
+      ],
+      "ownerId": null,
+      "highlight": false,
+      "datePosted": "2025-08-24",
+      "verified": false,
+      "availability": "Available"
     }
   ],
   "top-properties": [
@@ -817,16 +818,16 @@
       "propertyId": null,
       "userId": "0789",
       "ownerId": "00df",
-      "status": "cancelled",
+      "status": "confirmed",
       "scheduledDate": "2025-08-26",
       "timestamp": "2025-08-24T22:49:48.478Z"
     },
     {
       "id": "dd52",
-      "propertyId": "6d68",
+      "propertyId": null,
       "userId": "0789",
       "ownerId": "00df",
-      "status": "pending",
+      "status": "cancelled",
       "scheduledDate": "2025-08-26",
       "timestamp": "2025-08-24T23:37:31.741Z"
     }
