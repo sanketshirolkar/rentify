@@ -1,26 +1,27 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* your global tokens */
+:root { color-scheme: light dark; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* app-wide base styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-gray-50 text-gray-900;
+}
+
+/* small helpers used across screens */
+.container { @apply mx-auto max-w-6xl px-4; }
+.card { @apply rounded-2xl shadow-sm border border-gray-100 bg-white; }
+
+/* --- Rentify UI tokens / utilities --- */
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition;
+}
+.btn-primary {
+  /* one consistent primary: black on white (matches wireframe) */
+  @apply btn bg-black text-white hover:opacity-90;
+}
+.btn-outline {
+  @apply btn border border-gray-300 bg-white text-gray-900 hover:bg-gray-50;
 }
