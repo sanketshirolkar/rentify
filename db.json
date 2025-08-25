@@ -118,7 +118,7 @@
       "email": "sanket.shirolkar05@gmail.com",
       "role": "admin",
       "password": "2GI13EE747*",
-      "verified": false
+      "verified": true
     },
     {
       "id": "0789",
@@ -186,7 +186,7 @@
       "ownerId": 7,
       "highlight": false,
       "datePosted": "2025-07-18",
-      "verified": false,
+      "verified": true,
       "availability": "Not Available"
     },
     {
@@ -479,19 +479,6 @@
       "availability": "Available"
     },
     {
-      "id": "6f9f",
-      "title": "Sanket's Villa -2",
-      "city": "Bengaluru",
-      "type": "Studio",
-      "price": 50000,
-      "availability": "Available",
-      "images": [],
-      "description": "Welcom",
-      "ownerId": "00df",
-      "verified": false,
-      "datePosted": "2025-08-24T23:22:36.640Z"
-    },
-    {
       "id": "15c8",
       "title": "Sanket's Villa -4",
       "description": "Welcome",
@@ -504,7 +491,23 @@
       "ownerId": null,
       "highlight": false,
       "datePosted": "2025-08-24",
-      "verified": false,
+      "verified": true,
+      "availability": "Available"
+    },
+    {
+      "id": "b48f",
+      "title": "Sanket's Villa - 5",
+      "description": "Welcom",
+      "city": "Kolkatta",
+      "type": "Apartment",
+      "price": 1234656,
+      "images": [
+        "https://picsum.photos/seed/rentify/800/600"
+      ],
+      "ownerId": null,
+      "highlight": false,
+      "datePosted": "2025-08-25",
+      "verified": true,
       "availability": "Available"
     }
   ],
