@@ -1,4 +1,3 @@
-// src/app/admin/users/page.jsx
 import AdminUsersClient from "./users.client";
 import { fetchAllUsers } from "@/app/lib/api";
 

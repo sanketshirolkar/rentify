@@ -1,4 +1,4 @@
-// src/app/api/logout/route.js
+
 import { NextResponse } from "next/server";
 
 function appendCookie(resp, cookieStr) {
@@ -6,11 +6,11 @@ function appendCookie(resp, cookieStr) {
 }
 
 export async function POST(req) {
-  // delete the session cookie
+  
   const clearSession = ["rentify_session=;", "Path=/", "HttpOnly", "SameSite=Lax", "Max-Age=0"]
     .join("; ");
 
-  // set a flash message for next page load
+  
   const flashCookie = [
     `flash_message=${encodeURIComponent("✅ Logged out successfully!")}`,
     "Path=/",

@@ -11,7 +11,6 @@ export default function Providers({ children, initialSession }) {
   const store = useMemo(() => makeStore(), []);
   const hydrated = useRef(false);
 
-  // Hydrate auth slice with the server session (if present) exactly once
   useEffect(() => {
     if (hydrated.current) return;
     if (initialSession) {

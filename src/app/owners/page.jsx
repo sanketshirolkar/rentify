@@ -17,7 +17,6 @@ export default async function OwnerDashboard() {
 
   const ownerId = session.id;
 
-  // Fetch my properties & my appointments
   const [props, appts] = await Promise.all([
     fetchJSON(
       `/properties?ownerId=${ownerId}&_sort=datePosted&_order=desc`
@@ -27,20 +26,16 @@ export default async function OwnerDashboard() {
     ),
   ]);
 
-  // Map propertyId -> property (title lookup in appointments)
   const propById = new Map(props.map((p) => [String(p.id), p]));
 
   return (
     <div className="space-y-8">
-      {/* Section: My Properties */}
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">My Properties</h1>
       </div>
 
-      {/* Collapsible Add panel */}
       <AddPropertyPanel ownerId={ownerId} />
 
-      {/* Properties Grid */}
       <div className="grid gap-4 md:grid-cols-2">
         {props.map((p) => (
           <article key={p.id} className="card p-4 flex gap-3">
@@ -116,7 +111,6 @@ export default async function OwnerDashboard() {
                   </div>
                 </div>
 
-                {/* Owner Confirm/Cancel (client) */}
                 <OwnerDecisionButtons id={a.id} current={a.status} />
               </div>
             );

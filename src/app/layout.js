@@ -1,7 +1,6 @@
-// src/app/layout.js
 import "./globals.css";
-import { getSessionServer } from "./lib/auth";  // server-only helper (cookie-based)
-import { getFlashServer } from "./lib/flash";   // server helper for one-time flash
+import { getSessionServer } from "./lib/auth";  
+import { getFlashServer } from "./lib/flash";   
 import FlashBanner from "@/components/FlashBanner";
 import Providers from "./Providers";
 
@@ -24,7 +23,7 @@ export const metadata = {
     siteName: "Rentify",
     images: [
       {
-        url: "/og.png", // optional: drop a simple banner at public/og.png
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "Rentify",
@@ -44,8 +43,8 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const session = await getSessionServer(); // { id, role, name, email } | null
-  const flash = await getFlashServer();     // string | null
+  const session = await getSessionServer(); 
+  const flash = await getFlashServer();     
 
   const isTenant = session?.role === "tenant";
   const isOwner  = session?.role === "owner";
@@ -71,7 +70,6 @@ export default async function RootLayout({ children }) {
                   <a href="/appointments" className="text-gray-700 hover:text-black">My Appointments</a>
                 )}
 
-                {/* Owner-only: My Properties */}
                 {isOwner && (
                   <a href="/owners" className="text-gray-700 hover:text-black">My Properties</a>
                 )}

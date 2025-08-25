@@ -1,4 +1,3 @@
-// src/app/admin/appointments/page.jsx
 import { fetchAllAppointmentsAdmin, fetchAllPropertiesAdmin, fetchAllUsers } from "@/app/lib/api";
 
 export const dynamic = "force-dynamic";

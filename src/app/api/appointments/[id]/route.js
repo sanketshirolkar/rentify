@@ -1,4 +1,4 @@
-// src/app/api/appointments/[id]/route.js
+
 import { NextResponse } from "next/server";
 
 const BASE =

@@ -19,12 +19,12 @@ export default function CancelButton({ id }) {
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ status: "cancelled" }),
             });
-            // If the API route doesn’t exist or fails, don’t navigate – just refresh UI
+            
             if (!res.ok) throw new Error("Cancel failed");
           } catch (_) {
-            // no-op: keep UX simple; list will still refresh
+            
           } finally {
-            router.refresh(); // re-render the server component list
+            router.refresh(); 
           }
         })
       }

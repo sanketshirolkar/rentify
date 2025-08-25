@@ -1,10 +1,6 @@
-// src/app/admin/layout.jsx
 import Link from "next/link";
 
 export const metadata = { title: "Admin • Rentify" };
-
-// Server component layout for all /admin/* pages.
-// Sidebar is sticky and spans the full viewport height (minus header).
 export default function AdminLayout({ children }) {
   return (
     <div className="container mx-auto max-w-6xl px-4 py-6 grid gap-6 lg:grid-cols-[220px_1fr]">

@@ -1,4 +1,4 @@
-// src/app/api/owners/properties/route.js
+
 import { NextResponse } from "next/server";
 import { getSessionServer } from "@/app/lib/auth";
 

@@ -1,11 +1,10 @@
-// src/app/properties/[id]/page.jsx
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchJSON } from "../../lib/api";
 
 export const dynamic = "force-dynamic";
 
-// Optional SEO – safe even if the id isn't found
 export async function generateMetadata({ params }) {
   const { id } = await params;
   try {
@@ -20,10 +19,8 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function PropertyDetailsPage({ params }) {
-  // Next 15: params can be a promise in RSC
   const { id } = await params;
 
-  // 1) Fetch property; 404 page if it truly doesn't exist
   let property;
   try {
     property = await fetchJSON(`/properties/${id}`);
@@ -36,7 +33,7 @@ export default async function PropertyDetailsPage({ params }) {
   try {
     owner = await fetchJSON(`/users/${property.ownerId}`);
   } catch {
-    /* ignore – we can render without owner */
+    /* ignore –can render without owner */
   }
 
   return (

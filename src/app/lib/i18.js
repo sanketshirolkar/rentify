@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { messages } from "@/i18n/messages";
 
-// Pick locale from cookie or Accept-Language
+
 export async function getLocaleServer() {
   const store = await cookies();
   const fromCookie = store.get("NEXT_LOCALE")?.value;
@@ -14,7 +14,6 @@ export async function getLocaleServer() {
   return "en";
 }
 
-// Simple server translator
 export async function tServer(key) {
   const locale = await getLocaleServer();
   return messages[locale]?.[key] ?? key;

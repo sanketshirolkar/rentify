@@ -1,4 +1,3 @@
-// src/app/admin/properties/properties.client.jsx
 "use client";
 
 import { useState } from "react";

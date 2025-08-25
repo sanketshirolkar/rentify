@@ -1,6 +1,3 @@
-// src/app/lib/auth.js
-
-/** CLIENT: read session from document.cookie (for client components only) */
 export function getSessionClient() {
   if (typeof document === "undefined") return null;
   const m = document.cookie.match(/(?:^|;\s*)rentify_session=([^;]+)/);
@@ -12,9 +9,7 @@ export function getSessionClient() {
   }
 }
 
-/** SERVER: read session inside server components / RSC */
 export async function getSessionServer() {
-  // defer import to avoid client bundling next/headers
   const { cookies } = await import("next/headers");
   const jar = await cookies();
   const raw = jar.get("rentify_session")?.value;

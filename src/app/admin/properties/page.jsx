@@ -1,4 +1,3 @@
-// src/app/admin/properties/page.jsx
 import AdminPropertiesClient from "./properties.client";
 import { fetchAllPropertiesAdmin } from "@/app/lib/api";
 

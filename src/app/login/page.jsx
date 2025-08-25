@@ -1,7 +1,6 @@
-// src/app/login/page.jsx
+
 import { redirect } from "next/navigation";
 
-// Server-only: read session from cookie
 async function getSessionServer() {
   const { cookies } = await import("next/headers");
   const jar = await cookies();
@@ -22,7 +21,6 @@ export default async function LoginPage({ searchParams }) {
 
   const session = await getSessionServer();
   if (session) {
-    // Already logged in: send to ?next=... or role dashboard
     if (next) return redirect(next);
     if (session.role === "tenant") return redirect("/appointments");
     if (session.role === "owner") return redirect("/owners");
@@ -30,7 +28,6 @@ export default async function LoginPage({ searchParams }) {
     return redirect("/");
   }
 
-  // Plain HTML POST lets the browser follow the redirect and store the cookie.
   const action = `/api/login${next ? `?next=${encodeURIComponent(next)}` : ""}`;
 
   return (

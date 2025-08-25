@@ -2,24 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* your global tokens */
 :root { color-scheme: light dark; }
 
-/* app-wide base styles */
 body {
   @apply bg-gray-50 text-gray-900;
 }
 
-/* small helpers used across screens */
 .container { @apply mx-auto max-w-6xl px-4; }
 .card { @apply rounded-2xl shadow-sm border border-gray-100 bg-white; }
 
-/* --- Rentify UI tokens / utilities --- */
 .btn {
   @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition;
 }
 .btn-primary {
-  /* one consistent primary: black on white (matches wireframe) */
   @apply btn bg-black text-white hover:opacity-90;
 }
 .btn-outline {

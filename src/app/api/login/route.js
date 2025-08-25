@@ -1,9 +1,9 @@
-// src/app/api/login/route.js
+
 import { NextResponse } from "next/server";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:3001";
 
-// Small helper so we can append multiple Set-Cookie headers safely
+
 function appendCookie(resp, cookieStr) {
   resp.headers.append("Set-Cookie", cookieStr);
 }
@@ -11,7 +11,7 @@ function appendCookie(resp, cookieStr) {
 export async function POST(req) {
   const form = await req.formData();
   const email = String(form.get("email") || "").trim();
-  // kept for contract completeness
+  
   const password = String(form.get("password") || "").trim();
 
   if (!email) {
@@ -28,7 +28,7 @@ export async function POST(req) {
     return NextResponse.json({ error: "User not found" }, { status: 404 });
   }
 
-  // ---- build session cookie (HttpOnly) ----
+
   const session = {
     id: user.id,
     role: user.role,
@@ -48,19 +48,19 @@ export async function POST(req) {
     .filter(Boolean)
     .join("; ");
 
-  // ---- flash message cookie (read by layout on server, shown once) ----
+  
   const flashCookie = [
     `flash_message=${encodeURIComponent("✅ Logged in successfully!")}`,
     "Path=/",
     "HttpOnly",
     "SameSite=Lax",
     process.env.NODE_ENV === "production" ? "Secure" : "",
-    "Max-Age=60", // short-lived; layout will clear it immediately after read
+    "Max-Age=60", 
   ]
     .filter(Boolean)
     .join("; ");
 
-  // ---- compute redirect target ----
+  
   const url = new URL(req.url);
   const next = url.searchParams.get("next");
   let redirectTo = next || "/";

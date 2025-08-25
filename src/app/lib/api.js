@@ -1,4 +1,4 @@
-// src/app/lib/api.js
+
 export const API_BASE =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_API_BASE) ||
   "http://localhost:3001";
@@ -10,7 +10,7 @@ export async function fetchJSON(path, init) {
   return res.json();
 }
 
-/* ---------- RECENT ---------- */
+
 export async function fetchRecent4() {
   return fetchJSON(`/properties?_sort=datePosted&_order=desc&_limit=4`);
 }
@@ -18,18 +18,18 @@ export async function fetchAllRecent() {
   return fetchJSON(`/properties?_sort=datePosted&_order=desc`);
 }
 
-/* ---------- TOP / FEATURED ---------- */
+
 export async function fetchAllTop() {
   return fetchJSON(`/properties?highlight=true&_sort=datePosted&_order=desc`);
 }
 
 // --- Appointments ---
-// POST /appointments  → create a new viewing request
+
 export async function createAppointment({
   propertyId,
   userId,
   ownerId,
-  scheduledDate, // ISO date string "YYYY-MM-DD"
+  scheduledDate, 
 }) {
   const payload = {
     propertyId,
@@ -47,7 +47,6 @@ export async function createAppointment({
   });
 }
 
-// Update an appointment's status: "pending" | "confirmed" | "cancelled"
 export async function updateAppointmentStatus(id, status) {
   const res = await fetch(`${API_BASE}/appointments/${id}`, {
     method: "PATCH",
@@ -58,9 +57,6 @@ export async function updateAppointmentStatus(id, status) {
   return res.json();
 }
 
-// --- Admin helpers (add below your existing exports) ---
-
-// Users
 export async function fetchAllUsers() {
   return fetchJSON(`/users?_sort=id&_order=asc`);
 }
@@ -79,7 +75,6 @@ export async function deleteUser(id) {
   return true;
 }
 
-// Properties
 export async function fetchAllPropertiesAdmin() {
   return fetchJSON(`/properties?_sort=datePosted&_order=desc`);
 }
@@ -98,7 +93,6 @@ export async function deleteProperty(id) {
   return true;
 }
 
-// Appointments
 export async function fetchAllAppointmentsAdmin() {
   return fetchJSON(`/appointments?_sort=timestamp&_order=desc`);
 }

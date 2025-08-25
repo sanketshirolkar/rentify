@@ -1,4 +1,4 @@
-// src/app/admin/page.jsx
+
 import {
   fetchAllUsers,
   fetchAllPropertiesAdmin,
@@ -17,8 +17,6 @@ export default async function AdminDashboardPage() {
 
   const unverifiedProps = props.filter((p) => !p.verified).length;
 
-  // ---- NEW (compact sections) ----
-  // Prefer date fields if present; fall back to id desc.
   const recentUsers = [...users]
     .sort((a, b) => {
       const as = a.createdAt ? Date.parse(a.createdAt) : a.id ?? 0;
@@ -59,7 +57,7 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* NEW: Recent activity (compact lists) */}
+      
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Recent Users */}
         <div className="card p-4">

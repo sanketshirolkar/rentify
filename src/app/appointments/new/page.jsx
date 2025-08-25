@@ -1,4 +1,4 @@
-// src/app/appointments/new/page.jsx
+
 import { notFound, redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { getSessionServer } from "@/app/lib/auth";

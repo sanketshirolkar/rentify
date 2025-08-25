@@ -1,4 +1,4 @@
-// src/app/appointments/page.jsx
+
 import { getSessionServer } from "../lib/auth";
 import { fetchJSON } from "../lib/api";
 import CancelButton from "../../components/CancelAppointmentButton";
@@ -7,12 +7,12 @@ export const metadata = { title: "My Appointments • Rentify" };
 export const dynamic = "force-dynamic";
 
 export default async function AppointmentsPage() {
-  const session = await getSessionServer(); // middleware already guards; this is just for id
+  const session = await getSessionServer(); 
   const userId = session?.id;
 
-  // Fetch my appointments
+  
   const appts = await fetchJSON(`/appointments?userId=${userId}`);
-  // Fetch properties once to map titles
+  
   const properties = await fetchJSON(`/properties`);
   const byId = new Map(properties.map((p) => [p.id, p]));
 
